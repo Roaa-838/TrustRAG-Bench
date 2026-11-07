@@ -1,0 +1,18 @@
+{
+  "dataset_name": "REPLACE-WITH-REAL-BENCHMARK-NAME",
+  "corpus_type": "real",
+  "description": "Human-verified questions over 8-12 properly licensed PDF documents",
+  "reviewed_by": "REPLACE WITH ACTUAL REVIEW PROCEDURE",
+  "questions": [
+    {
+      "question_id": "Q001",
+      "question_type": "table",
+      "question": "Replace with a real question whose correct answer is independently checked",
+      "reference_answer": "Replace with verified answer",
+      "relevant_pages": [{"doc_id": "report_01", "page_num": 1}],
+      "answerable": true,
+      "source_document": "report_01",
+      "annotation_method": "manual_reviewed"
+    }
+  ]
+}

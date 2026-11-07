@@ -1,0 +1,28 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+.env.*
+!.env.example
+*.log
+# Only synthetic corpus and labels are distributable; ingest local real PDF files privately.
+data/raw/
+data/index/
+data/rendered/
+data/cache/
+outputs/
+reports/*_with_results.pdf
+**/*.safetensors
+**/*.pt
+**/*.bin
+**/*.ckpt
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+
+# Generated original synthetic fixture registry paths depend on the local machine.
+data/synthetic_*.json

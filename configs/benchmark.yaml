@@ -1,0 +1,17 @@
+project: TrustRAG-Bench
+seed: 42
+render_dpi: 110
+max_pdf_mb: 50
+max_pages_per_pdf: 150
+retrieval:
+  top_k: [1, 3, 5]
+  rrf_k: 60
+  dense_model: sentence-transformers/all-MiniLM-L6-v2
+  colqwen2_model: vidore/colqwen2-v1.0
+  colqwen2_device: auto
+  colqwen2_offline_only: false
+  colqwen2_max_pages: 100
+qa:
+  abstention_text: Not found in the provided pages.
+  generator: evidence_excerpt
+  external_api_opt_in: false

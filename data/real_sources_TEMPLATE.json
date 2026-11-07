@@ -1,0 +1,12 @@
+[
+  {
+    "doc_id": "report_01",
+    "path": "data/raw/public/report_01.pdf",
+    "title": "Replace with actual report title",
+    "source_url": "https://REPLACE-WITH-EXACT-SOURCE-URL",
+    "license": "REPLACE WITH VERIFIED PDF LICENSE OR PERMISSION",
+    "permission": "REPLACE WITH DOCUMENTED PERMISSION AND SOURCE PAGE",
+    "corpus_type": "real",
+    "external_api_policy": "never"
+  }
+]
