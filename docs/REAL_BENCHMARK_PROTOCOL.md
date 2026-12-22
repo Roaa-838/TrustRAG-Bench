@@ -51,11 +51,11 @@ Text extractors may retrieve characters from some charts and figures. Raster-onl
 
 ## 6. Statistical caution
 
-65 questions is a small pilot. Report exact sample sizes, paired per-question differences, and uncertainty if appropriate. Do not claim superiority or significance based on a single synthetic smoke test.
+65 questions is a small pilot. Report exact sample sizes, paired per-question differences, and uncertainty if appropriate. For uncertainty estimates, resample source documents and retain all associated questions together.
 
 ## 7. Suggested public deliverables
 
 - `docs/CASE_STUDY.md` with research question, method, measured results, limitations.
 - `results/public_summary.csv` containing only aggregates after licensing/privacy review.
 - `figures/` clear chart comparison, non-sensitive examples and failure types.
-- 2-4-page research report with transparent provenance. No invented or literature-only results labeled as your own.
+- 2-4-page research report with transparent provenance.

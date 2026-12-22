@@ -1,38 +1,17 @@
-# TrustRAG-Bench: Research case study
+# Which pages does a question need?
 
-**Research status:** framework implemented; empirical real-world evaluation pending.
+A document retriever can return a correct page while omitting a second page needed to interpret a table. TrustRAG-Bench tracks both any-page hits and complete evidence coverage. It extends the page rendering and visual retrieval work in [Multimodal-RAG](https://github.com/Roaa-838/Multimodal-RAG).
 
-## Research question
+## Implemented workflow
 
-How do lexical, neural dense, late-interaction visual and hybrid retrieval methods differ in their ability to locate evidence on text, table, chart and multi-section PDF pages? How does source removal change answer-generation behavior?
+The source registry records provenance and checksums. The annotation schema links a question to its documents, supporting page IDs and answerability. Retrieval produces ordered page IDs. Scoring compares those IDs with the reference set. Separate adapters handle generation, citation parsing and abstention. Automated tests cover the data contracts and retrieval metrics.
 
-## Existing foundation and contribution
+## Offline example
 
-This project extends the author's existing Multimodal-RAG assignment architecture (PyMuPDF page rendering, ColQwen2 MaxSim retrieval, Gemini document QA). New components include a validated source registry, BM25/dense/hybrid baselines, standardized evidence-page annotations, retrieval and abstention scoring, controlled ablations, offline synthetic fixtures, automated tests, an optional local dashboard, and a protocol for independent review.
+The synthetic suite contains eight fictional documents, 55 answerable questions and ten deliberately unanswerable questions. At depth one, BM25, latent semantic analysis and the hybrid each retrieved all required pages for 45 questions. With five pages, the corresponding counts were 55, 53 and 53. These are question counts on synthetic fixtures. Answer and citation quality require their own evaluation.
 
-## Methodology
+## Proposed real-document comparison
 
-Corpus unit: whole page. Fixed benchmark questions. Four retrieval systems: BM25, SBERT cosine similarity, ColQwen2 visual MaxSim, BM25+SBERT RRF. Metrics include Recall@5, MRR, nDCG@5, EM/token F1 for real QA generator runs, and abstention accuracy on unanswerables. Claim grounding requires separate human assessment.
+Use a licensed set of documents and freeze the document split before tuning. Compare BM25, dense SBERT retrieval, ColQwen2 visual MaxSim and reciprocal-rank fusion on the same pages and queries. Stratify by text, table, chart and multi-section evidence. Keep generation settings fixed.
 
-## Verified implementation evidence
-
-The provided test suite validates schema constraints, metric definitions, ranked retrieval behavior, evidence removal, ingestion, duplicate prevention and the end-to-end synthetic fixture pipeline. This is an engineering validation result, not a comparative research finding.
-
-## Experimental results
-
-**No real-world comparative results have yet been established.** Synthetic benchmark statistics may be generated to check tool functionality but must never be presented as factual claims about model quality on independent public reports.
-
-## Limitations and next steps
-
-1. Collect 8-12 licensed public PDFs and independently verify 65 evidence-labeled questions.
-2. Execute SBERT and ColQwen2 actual model inference on the same corpus; disclose hardware and memory constraints.
-3. Use one fixed QA generator where external transmission is authorized, record exact model configuration and costs.
-4. Conduct manual grounding review and analyze figure-specific errors and evidence-removal abstention.
-5. Publish aggregate real results with full methodology and reproducible commands.
-
-## Scholarship relevance
-
-- Paris-Saclay DKAI: grounded reasoning and knowledge retrieval.
-- Lille/DEAI/EDISS: benchmark construction, data quality, software reproducibility.
-- CNAM: AI integration and system performance.
-- EMILDAI: transparent provenance and human oversight.
+Report Recall@5, MRR, nDCG@5 and complete evidence coverage. For model outputs, add exact match, token F1, abstention sensitivity and false abstentions. Test the effect of removing all supporting pages. Have reviewers assess claim support independently of citation-page matches. See the [corpus protocol](REAL_BENCHMARK_PROTOCOL.md) and [manual review rubric](MANUAL_REVIEW_RUBRIC.md).

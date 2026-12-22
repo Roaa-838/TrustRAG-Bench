@@ -1,4 +1,4 @@
-"""Figure generation and methodology/aggregate report (never claims clinical or factual grounding)."""
+"""Render figures and aggregate benchmark reports."""
 from __future__ import annotations
 from pathlib import Path
 import pandas as pd
@@ -72,7 +72,7 @@ def export_pdf(run_dir: str | Path, out_path: str | Path):
     for fig in figures[:2]:
         story += [RLImage(fig, width=450, height=238), Spacer(1, 8)]
     story += [Paragraph("Limitations", styles["Heading2"]),
-             Paragraph("Public report pages may contain inaccessible information in rasterized plots. Model outputs and citations need independent verification. This report makes no unverified assertions about improvements, statistical significance, generalization, or publication status.", styles["BodyText"])]
+             Paragraph("Public report pages may contain inaccessible information in rasterized plots. Check each generated claim against the cited source. Page agreement alone measures citation location.", styles["BodyText"])]
     SimpleDocTemplate(str(out_path), pagesize=__import__("reportlab.lib.pagesizes", fromlist=["A4"]).A4,
         leftMargin=45, rightMargin=45, topMargin=43, bottomMargin=43).build(story)
     return str(out_path)

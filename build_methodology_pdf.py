@@ -1,4 +1,4 @@
-"""Create a documentation PDF with NO manufactured empirical results."""
+"""Render the benchmark protocol and synthetic fixture description."""
 from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -33,8 +33,8 @@ def tbl(rows, widths=None):
 story=[]
 story.append(P('TrustRAG-Bench','HeroT'))
 story.append(P('Reproducible evaluation of multimodal retrieval and evidence-grounded reasoning','SubT'))
-story.append(P('<b>Research methodology draft - November 2026</b> | Author: Roaa Raafat','BodyT'))
-story.append(P('<b>STATUS: FRAMEWORK IMPLEMENTED. NO REAL-WORLD COMPARATIVE FINDINGS ARE CLAIMED.</b> The supplied fictional 8-document, 65-question benchmark is designed for software integration checks, not external model-quality claims.','NoteT'))
+story.append(P('<b>Evaluation protocol</b> | Roaa Raafat','BodyT'))
+story.append(P('<b>Study design.</b> Eight fictional PDFs and 65 questions exercise indexing, ranking and scoring. The real-document protocol requires separately labeled evidence.','BodyT'))
 story.append(P('1. Research question','HeadT'))
 story.append(P('For documents with text, tables and raster charts, how accurately do lexical, neural dense, visual late-interaction and hybrid retrieval methods identify supporting pages? What happens to answer generation and abstention when relevant evidence is missing?'))
 story.append(P('2. Experimental systems','HeadT'))
@@ -79,7 +79,7 @@ story.append(P('Reproducibility and limitations','HeroT'))
 story.append(P('7. Executable workflow','HeadT'))
 story.append(P('1. Register and ingest properly licensed PDFs. 2. Manually verify questions and source-page labels. 3. Validate benchmark schema and physical PDF page numbering. 4. Run BM25, SBERT, ColQwen2 and RRF with fixed questions. 5. Add a single fixed generator when permitted. 6. Review unsupported claims and citation failures. 7. Repeat ablations. 8. Export aggregate results and disclose any omissions.'))
 story.append(P('8. Synthetic integration fixture','HeadT'))
-story.append(P('The project generates eight entirely original fictional three-page PDF reports and 65 automatically annotated questions (15 text, 15 tables, 15 figures, 10 multi-section, 10 unanswerable). The fixture tests the pipeline end to end. Its numbers are explicitly synthetic, are not independently manually validated, and must not appear as scholarship research performance claims.'))
+story.append(P('Each of the eight fictional reports has a text page, a table and a chart. The fixture contains 15 text, 15 table, 15 figure, 10 multi-section and 10 unanswerable questions.','BodyT'))
 story.append(P('9. Risk register','HeadT'))
 story.append(tbl([
  ['Risk','Mitigation'],
@@ -91,17 +91,17 @@ story.append(tbl([
  ['Model/API version drift','Record version IDs, date and parameters'],
  ],[171,320]))
 story.append(Spacer(1,11))
-story.append(P('10. Scholarship relevance','HeadT'))
-story.append(P('Paris-Saclay DKAI: knowledge, retrieval and evidence grounding. Lille / DEAI / EDISS: data engineering, baseline design and reproducible evaluation. CNAM: deployed AI component benchmarking. EMILDAI: traceability and human oversight. No claim of legal compliance is made.'))
-story.append(P('Next milestone','HeadT'))
-story.append(P('Create an 8-12-document licensed public benchmark with independently reviewed evidence and run the neural dense and visual model comparisons. Replace this methodology draft with genuine results only after completing the documented protocol.'))
+story.append(P('10. Interpreting retrieval scores','HeadT'))
+story.append(P('Complete evidence coverage requires every labeled page to appear in the top k. A citation can identify the correct page even when the answer misstates the evidence. Score the claims and the answer independently.'))
+story.append(P('Real-document study','HeadT'))
+story.append(P('Freeze the document split and independently reviewed page labels before comparing lexical, dense, visual and hybrid retrieval.'))
 
 def footer(canvas, doc):
     canvas.setStrokeColor(colors.HexColor('#dce4ed'))
     canvas.line(45,35,550,35)
     canvas.setFont('Helvetica',8)
     canvas.setFillColor(colors.HexColor('#7890a4'))
-    canvas.drawString(45,22,'TrustRAG-Bench | methodology draft - NOT empirical results')
+    canvas.drawString(45,22,'TrustRAG-Bench | Evaluation protocol')
     canvas.drawRightString(550,22,str(doc.page))
 
 SimpleDocTemplate(str(out), pagesize=A4, leftMargin=45, rightMargin=45, topMargin=42, bottomMargin=49, title='TrustRAG-Bench Research Methodology').build(story,onFirstPage=footer,onLaterPages=footer)
